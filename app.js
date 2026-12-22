@@ -78,7 +78,8 @@ const skipButton = document.querySelector('#skipButton');
 let round = [];
 let questionIndex = 0;
 let score = 0;
-let answered = 0;
+let correctCount = 0;
+let highestTierIndex = -1;
 let bestScore = Number(localStorage.getItem('lawlion-best-score') || 0);
 
 document.querySelector('#year').textContent = new Date().getFullYear();
@@ -102,10 +103,8 @@ function shuffle(items) {
 
 function updateDescent() {
   scoreValue.textContent = score;
-  const tierIndex = score === 0 ? 0 : Math.min(tiers.length - 1, tiers.findIndex((tier) => score < tier.points));
-  const activeIndex = tierIndex < 0 ? tiers.length - 1 : tierIndex;
   document.querySelectorAll('.tier').forEach((item) => {
-    item.classList.toggle('is-active', Number(item.dataset.tier) === activeIndex);
+    item.classList.toggle('is-active', Number(item.dataset.tier) === highestTierIndex);
   });
   const meterHeight = tierList.getBoundingClientRect().height;
   const maxDepth = 7000;
@@ -139,7 +138,8 @@ function startRound() {
   round = shuffle(questions);
   questionIndex = 0;
   score = 0;
-  answered = 0;
+  correctCount = 0;
+  highestTierIndex = -1;
   intro.hidden = true;
   resultsPanel.hidden = true;
   questionPanel.hidden = false;
@@ -176,7 +176,8 @@ function submitAnswer(event) {
   }
   const tier = tiers[match.tier];
   score += tier.points;
-  answered += 1;
+  correctCount += 1;
+  highestTierIndex = Math.max(highestTierIndex, match.tier);
   answerInput.disabled = true;
   answerForm.querySelector('button').disabled = true;
   skipButton.disabled = true;
@@ -188,7 +189,6 @@ function submitAnswer(event) {
 }
 
 function passQuestion() {
-  answered += 1;
   const question = round[questionIndex];
   const answer = question.answers[0];
   revealAnswer(`<strong>No points this time.</strong> A recognized answer: ${answer.aliases[0]}.<br><a href="${question.url}" target="_blank" rel="noopener noreferrer">${question.source} ↗</a>`, true);
@@ -207,9 +207,8 @@ function showResults() {
     bestScore = score;
     localStorage.setItem('lawlion-best-score', String(bestScore));
   }
-  const reached = [...tiers].reverse().find((tier) => score >= tier.points);
-  const finalTier = reached ? reached.name : 'Docket Rookie';
-  resultsPanel.innerHTML = `<p class="eyebrow">THE DOCKET IS CLOSED</p><h3>${score === 700 ? 'A record-setting round.' : 'Your case is on the record.'}</h3><div class="result-score">${score}<small> / 700 POINTS</small></div><p>${answered} of 7 questions answered · ${score * 10} meters of descent.<br>Highest tier reached: <strong>${score ? finalTier : 'No tier yet'}</strong>.</p><a class="result-source" href="#sources">Read the primary sources ↓</a><div class="results-actions"><button class="button button-dark" id="playAgain" type="button">Take another docket <span aria-hidden="true">↻</span></button><span class="result-best">${isBest && score > 0 ? 'New personal best' : `Personal best: ${bestScore}`}</span></div>`;
+  const finalTier = highestTierIndex >= 0 ? tiers[highestTierIndex].name : 'No tier yet';
+  resultsPanel.innerHTML = `<p class="eyebrow">THE DOCKET IS CLOSED</p><h3>${score === 700 ? 'A record-setting round.' : 'Your case is on the record.'}</h3><div class="result-score">${score}<small> / 700 POINTS</small></div><p>${correctCount} of 7 answers accepted · ${score * 10} meters of descent.<br>Highest answer tier reached: <strong>${finalTier}</strong>.</p><a class="result-source" href="#sources">Read the primary sources ↓</a><div class="results-actions"><button class="button button-dark" id="playAgain" type="button">Take another docket <span aria-hidden="true">↻</span></button><span class="result-best">${isBest && score > 0 ? 'New personal best' : `Personal best: ${bestScore}`}</span></div>`;
   document.querySelector('#playAgain').addEventListener('click', startRound);
   updateDescent();
 }
