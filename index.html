@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="A seven-question dive through the Constitution and U.S. federal law. How deep does your legal knowledge go?">
+  <title>Lawlion — A rare-answer law game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Lawlion home">
+      <span class="brand-mark" aria-hidden="true">§</span>
+      <span>LAW<span class="brand-accent">LION</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#how-to-play">How to play</a>
+      <a href="#sources">Legal sources</a>
+      <a class="nav-cta" href="#game">Take the docket <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> THE FEDERAL EDITION · DAILY DOCKET</p>
+        <h1 id="hero-title">Know the law.<br><span>Go deeper.</span></h1>
+        <p class="hero-description">Seven questions. One Constitution. Find the less obvious answer and see how deep your legal knowledge can sink.</p>
+        <a class="button button-dark" href="#game">Enter the docket <span aria-hidden="true">↓</span></a>
+        <p class="hero-note">No account. No timer. Just you and the record.</p>
+      </div>
+      <aside class="hero-card" aria-label="Today's docket preview">
+        <div class="hero-card-top"><span>THE DOCKET</span><span class="live-dot">● OPEN</span></div>
+        <div class="hero-seal" aria-hidden="true"><span>§</span><i></i></div>
+        <p class="hero-card-label">A little knowledge<br>goes a long way.</p>
+        <div class="hero-card-bottom"><span>7 QUESTIONS</span><span>01 — 07</span></div>
+      </aside>
+    </section>
+
+    <section class="game-section" id="game" aria-labelledby="game-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR CASE STARTS HERE</p><h2 id="game-title">The daily docket</h2></div>
+          <p class="section-aside">A short round through constitutional<br>and federal law.</p>
+        </div>
+        <div class="game-layout">
+          <section class="question-card" aria-live="polite">
+            <div id="gameIntro" class="game-intro">
+              <div class="case-file-icon" aria-hidden="true">§</div>
+              <p class="eyebrow">THE RECORD IS OPEN</p>
+              <h3>Ready to make your case?</h3>
+              <p>Answer seven law questions. The more unexpected the accepted answer, the deeper your gavel drops.</p>
+              <button class="button button-red" id="startButton" type="button">Start the docket <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="questionPanel" class="question-panel" hidden>
+              <div class="question-meta"><span id="questionCategory" class="category-pill"></span><span id="questionCount"></span></div>
+              <div class="progress-track" role="progressbar" aria-label="Docket progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><span id="progressBar"></span></div>
+              <p class="question-kicker">YOUR QUESTION</p>
+              <h3 id="questionText"></h3>
+              <form id="answerForm" novalidate>
+                <label class="sr-only" for="answerInput">Your answer</label>
+                <div class="answer-row"><input id="answerInput" name="answer" type="text" autocomplete="off" placeholder="Make your case…" required><button class="submit-button" type="submit" aria-label="Submit answer">↗</button></div>
+                <p class="input-hint">Type your answer, then press Enter.</p>
+              </form>
+              <div id="feedback" class="feedback" role="status" hidden></div>
+              <button class="skip-button" id="skipButton" type="button">Pass on this question <span aria-hidden="true">→</span></button>
+            </div>
+            <div id="resultsPanel" class="results-panel" hidden aria-live="polite"></div>
+          </section>
+
+          <aside class="depth-card" aria-labelledby="depth-title">
+            <div class="depth-heading"><div><p class="eyebrow">YOUR DESCENT</p><h3 id="depth-title">Into the record</h3></div><span class="depth-total"><strong id="scoreValue">0</strong><small>PTS</small></span></div>
+            <div class="depth-meter" id="depthMeter">
+              <div class="depth-line" aria-hidden="true"></div>
+              <div class="gavel-marker" id="gavelMarker" aria-label="Gavel at the surface"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m17 8 6-6 17 17-6 6zM10 15l6-6 9 9-6 6zM26 26l6-6 6 6-6 6zM5 38h35v5H5zM17 32l6 6"/></svg></div>
+              <ol class="tier-list" id="tierList" aria-label="Lawlion tiers"></ol>
+            </div>
+            <p class="depth-footnote">Every point sinks your gavel <strong>10 meters</strong>.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section wrap" id="how-to-play" aria-labelledby="how-title">
+      <div class="how-intro"><p class="eyebrow">THE RULES OF THE COURT</p><h2 id="how-title">Simple as<br>making a case.</h2></div>
+      <div class="how-steps">
+        <article><span class="step-number">01</span><h3>Read the question</h3><p>Each prompt draws from the U.S. Constitution, federal statutes, or the rules that govern federal agencies.</p></article>
+        <article><span class="step-number">02</span><h3>Submit your answer</h3><p>Enter a recognized answer or pass. The answer sheet accepts selected aliases and common legal terms.</p></article>
+        <article><span class="step-number">03</span><h3>See how deep you go</h3><p>Earn points, descend through the tiers, and follow the primary sources to keep learning.</p></article>
+      </div>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="wrap sources-inner">
+        <div><p class="eyebrow">BACKED BY THE RECORD</p><h2 id="sources-title">Go to the source.</h2><p class="sources-copy">Explore primary and authoritative references. Lawlion is a learning game, not legal advice.</p></div>
+        <div class="source-links">
+          <a href="https://constitution.congress.gov/" target="_blank" rel="noopener noreferrer"><span>Constitution Annotated</span><span aria-hidden="true">↗</span></a>
+          <a href="https://uscode.house.gov/" target="_blank" rel="noopener noreferrer"><span>U.S. Code · House of Representatives</span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.ecfr.gov/" target="_blank" rel="noopener noreferrer"><span>Electronic Code of Federal Regulations</span><span aria-hidden="true">↗</span></a>
+          <a href="https://www.federalregister.gov/" target="_blank" rel="noopener noreferrer"><span>Federal Register</span><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">§</span><span>LAW<span class="brand-accent">LION</span></span></a><p>For curious minds, not legal counsel. <span>© <span id="year"></span> Lawlion</span></p></footer>
+</body>
+</html>
